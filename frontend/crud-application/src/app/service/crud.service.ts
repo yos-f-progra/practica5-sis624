@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { User } from './User';
+import { environment } from '../../environments/environment';
 import { catchError, map } from 'rxjs/operators';
 import { Observable, throwError } from 'rxjs';
 import {
@@ -13,7 +14,7 @@ import {
 })
 export class CrudService {
   
-  REST_API: string = 'http://localhost:8080/api/v1';
+  REST_API: string = environment.apiUrl;
 
   // Http Header
   httpHeaders = new HttpHeaders().set('Content-Type', 'application/json');
@@ -71,8 +72,6 @@ export class CrudService {
       errorMessage = `Error Code: ${error.status}\nMessage: ${error.message}`;
     }
     console.log(errorMessage);
-    return throwError(() => {
-      errorMessage;
-    });
+    return throwError(() => new Error(errorMessage));
   }
 }

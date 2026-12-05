@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:6
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend/crud-application
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/userdb
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend/crud-application
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:

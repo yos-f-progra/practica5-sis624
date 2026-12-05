@@ -1,0 +1,12 @@
+# Backend
+backend/crud-application/target/
+# Frontend
+frontend/crud-application/node_modules/
+frontend/crud-application/dist/
+frontend/crud-application/.angular/
+frontend/crud-application/coverage/
+# IDE
+.idea/
+.vscode/
+*.iml
+.env

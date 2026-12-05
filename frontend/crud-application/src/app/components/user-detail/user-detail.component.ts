@@ -21,18 +21,18 @@ export class UserDetailComponent implements OnInit {
   ) {
     this.getId = this.activatedRoute.snapshot.paramMap.get('id');
 
+    this.updateForm = this.formBuilder.group({
+      firstName: [''],
+      lastName: [''],
+      emailId: [''],
+    });
+
     this.crudService.GetUser(this.getId).subscribe((res: { [x: string]: any; }) => {
       this.updateForm.setValue({
         firstName: res['firstName'],
         lastName: res['lastName'],
         emailId: res['emailId'],
       });
-    });
-
-    this.updateForm = this.formBuilder.group({
-      firstName: [''],
-      lastName: [''],
-      emailId: [''],
     });
   }
 
